@@ -35,13 +35,9 @@ namespace ChessOnConsole.Tabuleiro
 
         public Peca RetirarPeca(Posicao pos)
         {
-            if (!ExistePeca(pos))
-            {
-                throw new TabuleiroException("Não existe uma peça nessa posição");
-            }
             Peca aux = _pecas[pos.Linha, pos.Coluna];
-            aux
-            .Posicao = null;
+            if(aux is null) return null;
+            aux.Posicao = null;
             _pecas[pos.Linha, pos.Coluna] = null;
             return aux;
         }
